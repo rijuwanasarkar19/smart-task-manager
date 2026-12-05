@@ -18,5 +18,23 @@ Content-Type: application/json
   "status": "done"
 }
 
+### Create task (AI)
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+"title": "Prepare for DBMS semester exam",
+"description": "Exam is in 5 days, 6 chapters to revise"
+}
+
 ### Delete a task
 DELETE http://localhost:5000/api/tasks/6b13f346e388f64328cd26a9
+
+### Create task (AI) - easy
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+"title": "Water the plants",
+"description": "Just a routine chore"
+}

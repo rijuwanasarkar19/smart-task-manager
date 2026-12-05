@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { analyzeTask } from "../services/ai.js";
 import Task from "../models/Task.js";
 
 const router = Router();
@@ -9,14 +10,15 @@ router.get("/", async (req, res) => {
   res.json(tasks);
 });
 
-// CREATE
+// CREATE (with AI analysis)
 router.post("/", async (req, res) => {
-  const { title, description } = req.body;
-  if (!title) {
-    return res.status(400).json({ message: "Title is required" });
-  }
-  const task = await Task.create({ title, description });
-  res.status(201).json(task);
+const { title, description } = req.body;
+if (!title) {
+return res.status(400).json({ message: "Title is required" });
+}
+const ai = await analyzeTask({ title, description });
+const task = await Task.create({ title, description, ...ai });
+res.status(201).json(task);
 });
 
 // UPDATE
@@ -29,6 +31,17 @@ router.put("/:id", async (req, res) => {
     return res.status(404).json({ message: "Task not found" });
   }
   res.json(task);
+});
+
+// RE-ANALYZE with AI
+router.post("/:id/reanalyze", async (req, res) => {
+const task = await Task.findById(req.params.id);
+if (!task) {
+return res.status(404).json({ message: "Task not found" });
+}
+Object.assign(task, await analyzeTask(task));
+await task.save();
+res.json(task);
 });
 
 // DELETE
