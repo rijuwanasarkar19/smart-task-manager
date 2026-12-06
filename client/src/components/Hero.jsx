@@ -1,6 +1,7 @@
+
 import { Link } from "react-router-dom";
 import { Sparkles, ArrowRight, CalendarClock } from "lucide-react";
-
+import DemoCard from "./DemoCard";
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-linear-to-b from-indigo-50 via-white to-slate-50">
@@ -38,24 +39,8 @@ export default function Hero() {
             See features
           </a>
         </div>
-
-        <div className="mt-14 max-w-md mx-auto text-left bg-white rounded-2xl border border-slate-200 shadow-xl p-5">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="font-semibold text-slate-800">
-              Prepare for DBMS semester exam
-            </h3>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-red-100 text-red-700">
-              High
-            </span>
-          </div>
-          <p className="mt-3 flex items-center gap-1.5 text-sm text-slate-500">
-            <CalendarClock size={16} /> Suggested deadline: in 3 days
-          </p>
-          <p className="mt-3 text-xs bg-indigo-50 text-indigo-700 rounded-lg px-3 py-2 flex gap-2">
-            <Sparkles size={14} className="shrink-0 mt-0.5" />
-            Exam is close and 6 chapters are pending, so this needs to start today.
-          </p>
-        </div>
+        <DemoCard />
+        
       </div>
     </section>
   );
