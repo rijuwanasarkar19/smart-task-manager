@@ -5,56 +5,32 @@
 html {
   scroll-behavior: smooth;
 }
-@keyframes card-in {
-  0% {
-    opacity: 0;
-    transform: translateX(28px) scale(0.97);
-    box-shadow: 0 0 0 rgba(99, 102, 241, 0);
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
   }
-  40% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    box-shadow: 0 0 38px rgba(99, 102, 241, 0.6);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    box-shadow: 0 0 0 rgba(99, 102, 241, 0);
+  to {
+    transform: translateX(0);
   }
 }
 
-.card-in {
-  animation: card-in 1.2s ease-out;
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 40s linear infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card-in {
-    animation: none;
-  }
-}@keyframes card-in {
-  0% {
-    opacity: 0;
-    transform: translateX(28px) scale(0.97);
-    box-shadow: 0 0 0 rgba(99, 102, 241, 0);
-  }
-  40% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    box-shadow: 0 0 38px rgba(99, 102, 241, 0.6);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    box-shadow: 0 0 0 rgba(99, 102, 241, 0);
-  }
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
 
-.card-in {
-  animation: card-in 1.2s ease-out;
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-in {
+  .marquee-track {
     animation: none;
   }
 }
