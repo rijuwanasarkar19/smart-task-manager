@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="max-w-5xl mx-auto px-4 py-4 grid grid-cols-1 sm:grid-cols-3 items-center gap-3 text-sm text-slate-500">
+    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div className="max-w-5xl mx-auto px-4 py-4 grid grid-cols-1 sm:grid-cols-3 items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
         <div className="hidden sm:block" />
 
         <span className="text-center">
@@ -10,7 +10,7 @@ export default function Footer() {
 
         <div className="flex justify-center sm:justify-end">
           <a
-            href="https://github.com/your_username/smart-task-manager"
+            href="https://github.com/rijuwanasarkar19/smart-task-manager"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-4 py-1.5 shadow-[0_0_16px_rgba(79,70,229,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(79,70,229,0.85)]"
